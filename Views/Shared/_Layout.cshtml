@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    
+    <title>PinkBlogs</title>
+    <meta charset="utf-8" />
+    <link href="/css/style.css" rel="stylesheet" type="text/css" />
+
+
+</head>
+<body>
+
+    <div class="main">
+
+        
+        <!-- HEADER -->
+        <div class="header" style="margin-bottom:28px;">
+            <div class="header_resize">
+
+                <!-- LOGO -->
+                <div class="logo">
+                    <h1>
+                        <a href="/blogs/index">Pink<span>BLOGS</span></a>
+                        <small>Blogların en tatlı hali...</small>
+                    </h1>
+                </div>
+
+                <!-- MENU -->
+                <div class="menu_nav">
+                    <ul>
+                        <li class="active"><a href="/blogs/index">Ana Sayfa</a></li>
+                        <li><a href="/Account/Login">Giriş Yap</a></li>
+                        <li><a href="/Account/Register">Üye Ol</a></li>
+                        
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <div class="content_resize">
+
+                <div class="mainbar">
+                    @RenderBody()
+                </div>
+
+                <div class="sidebar">
+
+                    <div class="searchform">
+                        <form id="formsearch" method="get" action="/Blogs/Index">
+                            <input type="text" name="q" class="editbox_search"
+                                   placeholder="Blog Ara"
+                                   value="@(ViewBag.Search ?? "")" />
+                            <button type="submit" class="search-btn">Ara</button>
+                        </form>
+                    </div>
+
+                    <div class="gadget">
+                        <h2>Yan Menu</h2>
+                        <ul class="sb_menu">
+                            <li><a href="/blogs/support">Destek</a></li>
+                            <li><a href="/blogs/about">Hakkimizda</a></li>
+                            <li><a href="/blogs/contact">Iletisim</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="gadget">
+                        <h2>İlgili Etiketler</h2>
+                        <ul class="ex_menu">
+                            <li><a href="#">saygıylaanıyoruz</a></li>
+                            <li><a href="#">mutluluğunanahtarı</a></li>
+                            <li><a href="#">insomnia</a></li>
+                            <li><a href="#">WordPress</a></li>
+                            <li><a href="#">amacauygunluk</a></li>
+                            <li><a href="#">hedef</a></li>
+                            <li><a href="#">ilgicekiciblog</a></li>
+                            <li><a href="#">iyibirblog</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="clr"></div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <div class="footer-content">
+
+                
+                <h2 class="footer-logo">PinkBLOGS</h2>
+                <p class="footer-tag">Blogların en tatlı hali...</p>
+
+                <div class="footer-line"></div>
+
+                <p class="footer-copy">
+                    © 2026 <strong>Eda Öztürk</strong> • Tüm hakları saklıdır
+                </p>
+
+            </div>
+            
+
+        </footer>
+
+
+</body>
+</html>

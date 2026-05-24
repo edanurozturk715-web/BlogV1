@@ -1,0 +1,52 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "İletişim";
+}
+
+<div class="article" style="background: rgba(255,255,255,.15); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 20px; border: 1px solid rgba(255,255,255,.16); padding: 20px; margin-bottom: 18px;">
+
+    <h2 style="margin-top:0; margin-bottom:12px; font-size:28px; line-height:1.2;">
+        Bizimle İletişime Geç
+    </h2>
+
+    <p style="margin-bottom:18px; line-height:1.7; color:rgba(255,255,255,.92);">
+        Görüş, öneri ve sorularını bize aşağıdaki form üzerinden iletebilirsin.
+    </p>
+
+    <form method="post" style="display:flex; flex-direction:column; gap:10px;">
+
+        <label style="display:block; margin:6px 0 2px; font-weight:600; color:rgba(255,255,255,.96);">
+            Ad Soyad
+        </label>
+        <input type="text" name="name" placeholder="Adın Soyadın" required
+               style="display:block; width:100%; max-width:100%; padding:12px 14px; margin:0 0 14px 0; border-radius:14px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.18); color:#fff; font-size:14px; outline:none; box-sizing:border-box; box-shadow:none; appearance:none; -webkit-appearance:none;" />
+
+        <label style="display:block; margin:6px 0 2px; font-weight:600; color:rgba(255,255,255,.96);">
+            Email
+        </label>
+        <input type="email" name="email" placeholder="ornek@mail.com" required
+               style="display:block; width:100%; max-width:100%; padding:12px 14px; margin:0 0 14px 0; border-radius:14px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.18); color:#fff; font-size:14px; outline:none; box-sizing:border-box; box-shadow:none; appearance:none; -webkit-appearance:none;" />
+
+        <label style="display:block; margin:6px 0 2px; font-weight:600; color:rgba(255,255,255,.96);">
+            Konu
+        </label>
+        <input type="text" name="subject" placeholder="Mesajının konusu"
+               style="display:block; width:100%; max-width:100%; padding:12px 14px; margin:0 0 14px 0; border-radius:14px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.18); color:#fff; font-size:14px; outline:none; box-sizing:border-box; box-shadow:none; appearance:none; -webkit-appearance:none;" />
+
+        <label style="display:block; margin:6px 0 2px; font-weight:600; color:rgba(255,255,255,.96);">
+            Mesaj
+        </label>
+        <textarea name="message" placeholder="Mesajını yaz..." required
+                  style="display:block; width:100%; min-height:140px; padding:12px 14px; margin:0 0 14px 0; border-radius:14px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.18); color:#fff; font-size:14px; outline:none; box-sizing:border-box; resize:vertical; box-shadow:none; appearance:none; -webkit-appearance:none;"></textarea>
+
+        <button type="submit"
+                style="display:block; width:100%; padding:12px 18px; border-radius:14px; border:none; background:rgba(255,255,255,.20); color:#fff; font-size:14px; font-weight:600; cursor:pointer;">
+            Mesaj Gönder ✨
+        </button>
+    </form>
+
+    <p style="margin-top:15px; line-height:1.7; color:rgba(255,255,255,.92);">
+        Alternatif iletişim: <strong>iletisim@pinkblogs.com</strong>
+    </p>
+
+</div>

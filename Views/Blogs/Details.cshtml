@@ -1,0 +1,156 @@
+﻿@model BlogV1.Models.Blog
+<style>
+    /* ARKA PLAN (şart) */
+    body {
+        background: linear-gradient(135deg, #ff7eb3, #65c7f7) !important;
+    }
+
+    /* CAM EFEKTİ */
+    .article.post {
+        background: rgba(255, 255, 255, 0.08) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-radius: 20px !important;
+        padding: 25px !important;
+        margin-bottom: 25px !important;
+        color: white !important;
+        border: 1px solid rgba(255,255,255,0.2) !important;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    /* BAŞLIKLAR */
+    .section-title {
+        color: white !important;
+        font-weight: bold;
+    }
+
+    /* YORUM KART */
+    .trend-comment {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        background: rgba(255,255,255,0.05);
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    /* AVATAR */
+    .avatar img {
+        border-radius: 50%;
+    }
+
+    /* FORM INPUT */
+    .trend-input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 15px !important;
+        border: none !important;
+        outline: none !important;
+        background: rgba(255,255,255,0.15) !important;
+        color: white !important;
+    }
+
+    /* TEXTAREA */
+    .trend-textarea {
+        height: 120px;
+        resize: none;
+    }
+
+    /* BUTON */
+    .trend-btn {
+        margin-top: 15px;
+        background: rgba(255,255,255,0.3);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 15px;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .trend-btn:hover {
+            background: rgba(255,255,255,0.5);
+        }
+</style>
+<!-- Blog Detay Kartı -->
+<div class="article post">
+
+    <div class="post-header">
+        <h2 class="post-title">@Model.Name</h2>
+
+        <div class="post-meta">
+            <span class="meta-chip">🗓️ @Model.PublishDate.ToString("dd MMMM yyyy")</span>
+            <span class="meta-chip">💬 @Model.CommentCount yorum</span>
+            <span class="meta-chip">👀 @Model.ViewCount görüntülenme</span>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        <div class="post-image">
+            <img src="@Model.ImageUrl" style="width:100%; border-radius:15px;" />
+        </div>
+    }
+    else
+    {
+        <div class="post-image">
+            <img src="/images/pix1.jpg" style="width:100%; border-radius:15px;" />
+        </div>
+    }
+
+    <div class="post-content">
+        <p>@Model.Description</p>
+    </div>
+
+    <div class="post-tags">
+        <span>Etiketler:</span>
+        <span>@Model.Tags</span>
+    </div>
+</div>
+
+<!-- Yorumlar -->
+<div class="article post">
+    <h2 class="section-title">Yorumlar</h2>
+
+    @foreach (var item in ViewBag.Comments)
+    {
+        <div class="trend-comment">
+            <div class="avatar">
+                <img src="/images/userpic.gif" width="45" height="45" />
+            </div>
+
+            <div class="comment-body">
+                <div>
+                    <span class="comment-name">@item.Name</span>
+                    <span class="comment-date">@item.PublishDate.ToString("dd MMM yyyy HH:mm")</span>
+                </div>
+                <p>@item.Message</p>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Yorum Yap -->
+<div class="article post">
+    <h2 class="section-title">Yorum Yap</h2>
+
+    <form action="/Blogs/CreateComment" method="post" class="trend-form">
+        <input name="blogId" type="hidden" value="@Model.Id" />
+
+        <div class="form-grid">
+            <div class="form-group">
+                <input name="name" class="trend-input" placeholder="İsim" required />
+            </div>
+            <br/>
+            <div class="form-group">
+                <input name="email" class="trend-input" placeholder="Email" required />
+            </div>
+            <br>
+            <div class="form-group form-full">
+                <textarea name="message" class="trend-input trend-textarea" placeholder="Mesaj"></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="trend-btn">Gönder ✨</button>
+    </form>
+</div>
